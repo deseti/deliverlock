@@ -159,22 +159,22 @@ Local screenshot capture was attempted during polish, but the available headless
 
 ## Pre-publish checklist
 
-- [ ] User approves public repository creation.
-- [ ] User approves public hosting deployment.
+- [x] User approved and created the public repository.
+- [x] User approved public hosting deployment.
 - [ ] User approves hackathon registration.
 - [ ] User approves final submission.
 - [x] Confirm repository contains no `private/`, `.env`, API keys, or secret keys.
 - [x] Confirm `.gitignore` excludes `node_modules/`, `.tools/`, build targets, Wasm, archived evidence, and failure evidence.
-- [ ] Run `npm test` from a clean checkout.
-- [ ] Run `npm run demo -- --exit` or confirm existing evidence is the intended submission evidence.
+- [x] Run JavaScript tests from a clean public checkout (10 passed; contract tests require the documented Rust toolchain).
+- [x] Confirm existing verified testnet evidence is the intended submission evidence.
 - [ ] Capture real desktop and mobile screenshots from the hosted or local UI.
 - [ ] Record the 60–90 second English demo video.
 - [x] Verify public Built on Stellar facilitator with a free testnet API key.
 - [x] Run Circle testnet USDC after trustline preparation and testnet DEX acquisition.
-- [ ] Verify every README and submission link.
+- [x] Verify repository and live-demo links.
 - [x] Confirm all judge-facing text is English only.
-- [ ] Confirm limitations remain visible and accurate.
+- [x] Confirm limitations remain visible and accurate.
 
 ## Approval needed next
 
-Public repository, public hosting, hackathon registration, and submission each need explicit user approval. None has been done in this polish pass.
+Public repository and hosted demo are live. Hackathon registration and final submission still need explicit user approval.

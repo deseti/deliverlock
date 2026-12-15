@@ -1,0 +1,16 @@
+node_modules/
+.tools/
+private/
+.env
+.env.*
+!.env.example
+target/
+contracts/**/target/
+*.wasm
+deployments/local-*.json
+deployments/testnet-demo-failed-*.json
+demo-output/
+.DS_Store
+contracts/**/test_snapshots/
+.vercel/
+deployments/archive/

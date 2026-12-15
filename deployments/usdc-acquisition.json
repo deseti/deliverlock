@@ -1,0 +1,30 @@
+{
+  "product": "DeliverLock",
+  "network": "stellar:testnet",
+  "generatedAt": "2026-12-15T09:41:18.378Z",
+  "method": "Stellar testnet DEX path payment using Friendbot XLM",
+  "note": "This is Circle-issuer testnet USDC acquired on the testnet DEX, not a Circle faucet claim.",
+  "client": "GC2M7LNIBLWOT2YP6EFQMJE64SGKLWI7AUIQITCYCG4XWCPHV3XDJUZR",
+  "asset": {
+    "code": "USDC",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  },
+  "destinationAmount": "2.0000000",
+  "sendMaxXlm": "20.0000000",
+  "usdcBefore": "0.0000000",
+  "usdcAfter": "2.0000000",
+  "txHash": "e4df3d4687659014f683ba8c37a23c7d08f3bda7f8bc2828b99f5e49f9b947f1",
+  "txExplorer": "https://stellar.expert/explorer/testnet/tx/e4df3d4687659014f683ba8c37a23c7d08f3bda7f8bc2828b99f5e49f9b947f1",
+  "balancesAfter": [
+    {
+      "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+      "balance": "2.0000000",
+      "limit": "922337203685.4775807"
+    },
+    {
+      "asset": "XLM",
+      "balance": "9977.2787810",
+      "limit": null
+    }
+  ]
+}

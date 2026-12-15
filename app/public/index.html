@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="DeliverLock separates an AI agent's capped x402 tool budget from a reward released only for proven delivery on Stellar." />
+  <title>DeliverLock — Agent Job Escrow on Stellar</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to demo evidence</a>
+  <main id="main" class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Stellar testnet · verified demo</p>
+        <h1>DeliverLock</h1>
+        <p class="subtitle">Agent Job Escrow on Stellar</p>
+        <p class="lede">Hire an AI agent with two locked budgets: one capped budget for x402 tools, and one reward released only after proof of delivery.</p>
+        <div class="hero-actions">
+          <a id="contract-link" class="button primary" href="#evidence">View contract evidence</a>
+          <a class="button secondary" href="#how-it-works">How it works</a>
+        </div>
+      </div>
+      <aside class="verdict" aria-label="Demo outcome">
+        <p class="verdict-label">Demo outcome</p>
+        <p id="verdict-state" class="verdict-state">Loading…</p>
+        <p id="verdict-copy" class="verdict-copy">Reading the latest Stellar testnet job.</p>
+        <dl class="verdict-grid">
+          <div><dt>Reward released</dt><dd id="metric-reward">—</dd></div>
+          <div><dt>Tools paid</dt><dd id="metric-tools">—</dd></div>
+          <div><dt>Unused refunded</dt><dd id="metric-refund">—</dd></div>
+          <div><dt>Contract balance</dt><dd id="metric-contract">—</dd></div>
+        </dl>
+      </aside>
+    </header>
+
+    <section id="how-it-works" class="panel" aria-labelledby="flow-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker">The money flow</p>
+          <h2 id="flow-title">Tool money and delivery money never mix</h2>
+        </div>
+        <p>The job contract is also the agent's custom account. Its policy can authorize only bounded x402 tool payments; it cannot release the reward.</p>
+      </div>
+
+      <div class="flow" aria-label="DeliverLock money flow">
+        <article class="flow-card client">
+          <span class="step">1 · Client</span>
+          <h3>Locks both budgets</h3>
+          <p><strong id="flow-total">—</strong> enters one job-scoped contract.</p>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-card vault">
+          <span class="step">2 · DeliverLock</span>
+          <h3>Separates the funds</h3>
+          <div class="budget-line"><span>Reward vault</span><strong id="flow-reward">—</strong></div>
+          <div class="budget-line"><span>Tool budget</span><strong id="flow-tool-budget">—</strong></div>
+          <div class="budget-line muted"><span>Per-call cap</span><strong id="flow-cap">—</strong></div>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-card agent">
+          <span class="step">3 · Agent</span>
+          <h3>Pays only for tools</h3>
+          <p><strong id="flow-spent">—</strong> settled through x402 to the allowlisted provider.</p>
+        </article>
+        <div class="flow-arrow" aria-hidden="true">→</div>
+        <article class="flow-card settle">
+          <span class="step">4 · Settlement</span>
+          <h3>Proof unlocks payment</h3>
+          <p>Reward to operator. <strong id="flow-refund">—</strong> unused tool budget back to client.</p>
+        </article>
+      </div>
+
+      <div class="tool-meter" aria-label="Tool budget usage">
+        <div class="meter-labels">
+          <span>Tool budget used</span>
+          <strong id="tool-meter-label">—</strong>
+        </div>
+        <div class="meter" role="progressbar" aria-label="Tool budget used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tool-meter">
+          <span id="tool-meter-fill"></span>
+        </div>
+        <p id="tool-meter-note">The agent session key cannot exceed the per-call or cumulative cap.</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="timeline-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="kicker">Job timeline</p>
+          <h2 id="timeline-title">From funding to final settlement</h2>
+        </div>
+        <p id="job-meta" class="meta">Loading job metadata…</p>
+      </div>
+      <ol id="timeline" class="timeline" aria-live="polite"></ol>
+      <div class="guardrails" aria-label="Rejected payment attempts">
+        <article>
+          <span class="guard-icon" aria-hidden="true">×</span>
+          <div><h3>Over-cap payment rejected</h3><p id="over-cap-result">Checking evidence…</p></div>
+        </article>
+        <article>
+          <span class="guard-icon" aria-hidden="true">×</span>
+          <div><h3>Wrong recipient rejected</h3><p id="wrong-recipient-result">Checking evidence…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <article class="panel" aria-labelledby="proof-title">
+        <p class="kicker">Proof of delivery</p>
+        <h2 id="proof-title">Hashes bind payment to work</h2>
+        <dl id="proof-list" class="detail-list"></dl>
+        <div class="receipt-list" id="receipt-list"></div>
+      </article>
+
+      <article class="panel" aria-labelledby="balances-title">
+        <p class="kicker">Balances and roles</p>
+        <h2 id="balances-title">Who held what</h2>
+        <dl id="balances" class="detail-list"></dl>
+        <p id="balances-note" class="fine-print">Balances are the verified final balances for this completed testnet job. Demo roles are dedicated testnet accounts controlled for the automated run.</p>
+      </article>
+    </section>
+
+    <section id="evidence" class="panel" aria-labelledby="evidence-title">
+      <div class="section-heading compact">
+        <div>
+          <p class="kicker">On-chain evidence</p>
+          <h2 id="evidence-title">Every step is verifiable</h2>
+        </div>
+        <p>Open any transaction in Stellar Expert. The payer for both tool payments is the DeliverLock contract itself.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Step</th><th scope="col">What happened</th><th scope="col">Transaction</th></tr></thead>
+          <tbody id="evidence-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="two-column">
+      <article class="panel report-panel" aria-labelledby="report-title">
+        <p class="kicker">Delivered work</p>
+        <h2 id="report-title">Reference-agent report</h2>
+        <pre id="report">Loading the reference-agent report from verified testnet evidence…</pre>
+      </article>
+
+      <article class="panel honesty" aria-labelledby="honesty-title">
+        <p class="kicker">What is real, what is demo</p>
+        <h2 id="honesty-title">No hidden claims</h2>
+        <ul>
+          <li><strong>Real:</strong> Soroban escrow/custom account, x402 exact payments, authorization policy, hashes, settlement, and refunds on Stellar testnet.</li>
+          <li id="demo-scope"><strong>Demo:</strong> deterministic reference agent and bundled datasets. Loading the verified asset and facilitator details…</li>
+          <li id="not-claimed"><strong>Not claimed:</strong> an LLM, proprietary data, users, traction, audit, mainnet readiness, or that this hosted page can start a new job.</li>
+        </ul>
+        <p id="facilitator-note" class="fine-print">Facilitator details loading…</p>
+      </article>
+    </section>
+
+    <footer>
+      <p><strong>DeliverLock</strong> · Testnet MVP · Unaudited · No real money</p>
+      <p id="hosted-note">This hosted page is read-only evidence for a completed testnet job. Run a fresh job locally with <code>npm install &amp;&amp; npm run demo</code>.</p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

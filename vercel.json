@@ -1,0 +1,23 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/", "destination": "/app/public/index.html" },
+    { "source": "/styles.css", "destination": "/app/public/styles.css" },
+    { "source": "/app.js", "destination": "/app/public/app.js" }
+  ],
+  "functions": {
+    "api/state.js": {
+      "includeFiles": "deployments/testnet-usdc-public-facilitator.json"
+    }
+  },
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
+}

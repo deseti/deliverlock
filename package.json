@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.5.0",
+    "@x402/core": "2.34.0",
+    "@x402/express": "2.34.0",
+    "@x402/fetch": "2.34.0",
+    "@x402/stellar": "2.34.0",
+    "express": "5.3.0"
+  },
+  "description": "DeliverLock: Agent Job Escrow on Stellar",
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "deliverlock",
+  "private": true,
+  "scripts": {
+    "build:contract": "bash scripts/build-contract.sh",
+    "demo": "npm run build:contract && node scripts/demo.mjs",
+    "server": "node scripts/server.mjs",
+    "test:contract": "bash scripts/test-contract.sh",
+    "test:js": "node --test test/*.test.mjs",
+    "demo:run": "node scripts/demo.mjs",
+    "test": "npm run check && npm run test:contract && npm run test:js",
+    "check": "node --check app/server.mjs && node --check app/x402.mjs && node --check app/agent.mjs && node --check app/stellar.mjs && node --check app/public/app.js && node --check scripts/demo.mjs && node --check scripts/server.mjs && node --check scripts/prepare-usdc.mjs && node --check scripts/acquire-usdc-testnet.mjs && node --check api/_state.mjs && node --check api/state.js && node --check api/health.js",
+    "prepare:usdc": "node scripts/prepare-usdc.mjs",
+    "acquire:usdc:testnet": "node scripts/acquire-usdc-testnet.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

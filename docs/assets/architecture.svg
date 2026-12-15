@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">DeliverLock architecture</title>
+  <desc id="desc">Client funds separate reward and tool budgets. The agent pays an allowlisted x402 provider under contract policy, submits proof, and settlement releases reward and refunds unused tool budget.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a1a2e"/><stop offset="1" stop-color="#06101e"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#4ade80"/></linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#67e8f9"/></marker>
+    <style>
+      .card{fill:#0d1b2d;stroke:#23405f;stroke-width:2;rx:22}.title{font:700 30px Inter,Arial,sans-serif;fill:#edf6ff}.label{font:700 17px Inter,Arial,sans-serif;fill:#67e8f9;letter-spacing:2px}.body{font:21px Inter,Arial,sans-serif;fill:#a9bdd1}.strong{font:700 23px Inter,Arial,sans-serif;fill:#edf6ff}.line{stroke:#67e8f9;stroke-width:3;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" fill="url(#bg)"/>
+  <text x="60" y="72" class="title">DeliverLock money flow</text>
+  <text x="60" y="108" class="body">Tool money and delivery money never mix.</text>
+  <g>
+    <rect x="60" y="170" width="230" height="210" class="card"/>
+    <text x="88" y="215" class="label">CLIENT</text>
+    <text x="88" y="260" class="strong">Locks funds</text>
+    <text x="88" y="302" class="body">Reward + tool</text>
+    <text x="88" y="332" class="body">budget</text>
+  </g>
+  <path d="M300 275 H365" class="line"/>
+  <g>
+    <rect x="380" y="140" width="330" height="280" class="card" stroke="#67e8f9"/>
+    <text x="410" y="190" class="label">JOB CONTRACT</text>
+    <text x="410" y="238" class="strong">Escrow + custom account</text>
+    <text x="410" y="288" class="body">Reward vault: approval only</text>
+    <text x="410" y="328" class="body">Tool budget: capped x402</text>
+    <text x="410" y="368" class="body">Provider allowlist enforced</text>
+  </g>
+  <path d="M720 225 H790" class="line"/>
+  <g>
+    <rect x="805" y="140" width="335" height="170" class="card"/>
+    <text x="835" y="188" class="label">AGENT + X402 API</text>
+    <text x="835" y="233" class="strong">Pays only for tools</text>
+    <text x="835" y="275" class="body">Receipts + response hashes</text>
+  </g>
+  <path d="M972 320 V390" class="line"/>
+  <g>
+    <rect x="805" y="405" width="335" height="150" class="card"/>
+    <text x="835" y="452" class="label">PROOF</text>
+    <text x="835" y="497" class="strong">Delivery + receipt hashes</text>
+  </g>
+  <path d="M795 480 H720" class="line"/>
+  <g>
+    <rect x="60" y="445" width="650" height="110" class="card"/>
+    <text x="90" y="492" class="label">SETTLEMENT</text>
+    <text x="90" y="532" class="strong">Reward to operator · unused tool budget to client</text>
+  </g>
+  <rect x="60" y="585" width="1080" height="6" rx="3" fill="url(#accent)"/>
+</svg>

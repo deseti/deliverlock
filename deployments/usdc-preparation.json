@@ -1,0 +1,71 @@
+{
+  "product": "DeliverLock",
+  "network": "stellar:testnet",
+  "generatedAt": "2026-12-15T09:41:26.213Z",
+  "asset": {
+    "symbol": "USDC (testnet)",
+    "issuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+    "tokenId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "decimals": 7
+  },
+  "requiredClientUsdc": "1.0500000",
+  "clientUsdcBalance": "2.0000000",
+  "readyForUsdcDemo": true,
+  "manualFaucet": null,
+  "roles": {
+    "client": {
+      "address": "GC2M7LNIBLWOT2YP6EFQMJE64SGKLWI7AUIQITCYCG4XWCPHV3XDJUZR",
+      "trustlineCreated": true,
+      "trustlineTx": "b3b7475e603e302c4d67b455931a7a49d17637b336bd8d2847ef95e16fa96ee3",
+      "trustlineTxExplorer": "https://stellar.expert/explorer/testnet/tx/b3b7475e603e302c4d67b455931a7a49d17637b336bd8d2847ef95e16fa96ee3",
+      "balances": [
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "2.0000000",
+          "limit": "922337203685.4775807"
+        },
+        {
+          "asset": "XLM",
+          "balance": "9977.2787810",
+          "limit": null
+        }
+      ]
+    },
+    "operator": {
+      "address": "GAP5BDVCOGZYTHJADBVQRHY677GDKIQMCYXHT3D7RCQZRQ3QKPW2XTIS",
+      "trustlineCreated": true,
+      "trustlineTx": "4c87b0e679b93ff78b72ee981eb607487d7033419b9f02f835db9fd90dd555b1",
+      "trustlineTxExplorer": "https://stellar.expert/explorer/testnet/tx/4c87b0e679b93ff78b72ee981eb607487d7033419b9f02f835db9fd90dd555b1",
+      "balances": [
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "0.0000000",
+          "limit": "922337203685.4775807"
+        },
+        {
+          "asset": "XLM",
+          "balance": "10002.9882264",
+          "limit": null
+        }
+      ]
+    },
+    "provider": {
+      "address": "GBCKBEXIKHY6HSRLTEBE65NZQ3CKJKPUYVCME4NEGXC3HSEQPTANBD6C",
+      "trustlineCreated": true,
+      "trustlineTx": "e4b0451b3e023105ed7be54993bfc463176986e9ec23a65e9d818278976e721a",
+      "trustlineTxExplorer": "https://stellar.expert/explorer/testnet/tx/e4b0451b3e023105ed7be54993bfc463176986e9ec23a65e9d818278976e721a",
+      "balances": [
+        {
+          "asset": "USDC:GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5",
+          "balance": "0.0000000",
+          "limit": "922337203685.4775807"
+        },
+        {
+          "asset": "XLM",
+          "balance": "10000.0799900",
+          "limit": null
+        }
+      ]
+    }
+  }
+}
